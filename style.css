@@ -333,6 +333,9 @@ section {
   display: flex;
   justify-content: center;
   flex-direction: column;
+  flex-direction: row;
+  gap: 2.5rem;
+  justify-content: space-around;
 }
 
 .article-containers {
@@ -382,7 +385,7 @@ article .icon {
 /* CONTACT */
 
 #contact {
-  position: relative;
+  position: flex;
   display: flex;
   justify-content: center;
   flex-direction: column;
@@ -409,7 +412,7 @@ article .icon {
 }
 
 .contact-info-container p {
-  font-size: large;
+  font-size: larger;
 }
 
 .contact-icon {
