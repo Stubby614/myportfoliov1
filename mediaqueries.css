@@ -58,6 +58,7 @@
 }
 
 @media screen and (max-width: 600px) {
+
   #contact,
   footer {
     height: 40vh;
@@ -71,15 +72,18 @@
   article {
     font-size: 1rem;
   }
+
   footer nav {
     height: fit-content;
     margin-bottom: 2rem;
   }
+
   .about-containers,
   .contact-info-upper-container,
   .btn-container {
     flex-wrap: wrap;
   }
+
   .contact-info-container {
     margin: 0;
   }
@@ -102,6 +106,7 @@
     gap: 0.5rem;
     text-align: center;
   }
+
   .section_pic-container {
     width: auto;
     height: 46vw;
@@ -111,10 +116,27 @@
   .section_text_p2 {
     font-size: 1.25rem;
   }
+
   .title {
     font-size: 2rem;
   }
+
   .text-container {
     text-align: justify;
+  }
+
+  .hamburger-menu-container {
+    gap: 1rem;
+  }
+
+  .theme-toggle-btn {
+    padding: 6px;
+    width: 36px;
+    height: 36px;
+  }
+
+  .theme-toggle-btn svg {
+    width: 20px;
+    height: 20px;
   }
 }

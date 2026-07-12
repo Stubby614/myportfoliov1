@@ -2,9 +2,52 @@
 
 @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap");
 
-.root {
-  /* For Darkmode future ref */
-  --base-color: #000000;
+:root {
+  --bg-color: #ffffff;
+  --text-color: #000000;
+  --text-muted: rgb(85, 85, 85);
+  --border-color: rgb(163, 163, 163);
+  --details-bg: #ffffff;
+  --projects-bg: rgb(250, 250, 250);
+  
+  --btn-color-1-bg: rgb(53, 53, 53);
+  --btn-color-1-hover-bg: rgb(0, 0, 0);
+  --btn-color-1-text: #ffffff;
+  
+  --btn-color-2-border: #212930;
+  
+  --menu-links-bg: rgb(255, 255, 255);
+  --hamburger-line: #000000;
+  
+  --link-hover-color: gray;
+  --link-underline-hover: rgb(181, 181, 181);
+  
+  --toggle-btn-hover-bg: rgba(0, 0, 0, 0.05);
+  --toggle-icon-color: #333333;
+}
+
+[data-theme="dark"] {
+  --bg-color: #121212;
+  --text-color: #f8f9fa;
+  --text-muted: #a0aec0;
+  --border-color: #3a3a3a;
+  --details-bg: #1e1e1e;
+  --projects-bg: #1a1a1a;
+  
+  --btn-color-1-bg: #f8f9fa;
+  --btn-color-1-hover-bg: #ffffff;
+  --btn-color-1-text: #121212;
+  
+  --btn-color-2-border: #4a5568;
+  
+  --menu-links-bg: #1e1e1e;
+  --hamburger-line: #ffffff;
+  
+  --link-hover-color: #cbd5e0;
+  --link-underline-hover: #4a5568;
+  
+  --toggle-btn-hover-bg: rgba(255, 255, 255, 0.1);
+  --toggle-icon-color: #cbd5e0;
 }
 
 * {
@@ -14,6 +57,8 @@
 
 body {
   font-family: "Poppins", sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-color);
 }
 
 html {
@@ -21,14 +66,34 @@ html {
 }
 
 p {
-  color: rgb(85, 85, 85);
+  color: var(--text-muted);
 }
 
 /* TRANSITION */
 
+body,
+section,
+nav,
+p,
 a,
-.btn {
-  transition: all 300ms ease;
+h1,
+h2,
+h3,
+.btn,
+.details-container,
+.contact-info-upper-container,
+.menu-links,
+.menu-links a,
+.hamburger-icon span,
+.theme-toggle-btn {
+  transition: background-color 0.3s ease, 
+              color 0.3s ease, 
+              border-color 0.3s ease, 
+              fill 0.3s ease, 
+              stroke 0.3s ease, 
+              filter 0.3s ease,
+              box-shadow 0.3s ease,
+              transform 0.3s ease;
 }
 
 /* DESKTOP NAVIGATION  */
@@ -52,15 +117,15 @@ nav {
 
 a {
   text-decoration: none;
-  color: #000000;
-  text-decoration-color: white;
+  color: var(--text-color);
+  text-decoration-color: var(--bg-color);
 }
 
 a:hover {
-  color: gray;
+  color: var(--link-hover-color);
   text-decoration: underline;
   text-underline-offset: 1rem;
-  text-decoration-color: rgb(181, 181, 181);
+  text-decoration-color: var(--link-underline-hover);
 }
 
 .logo {
@@ -94,19 +159,20 @@ a:hover {
 .hamburger-icon span {
   width: 100%;
   height: 2px;
-  background-color: #000000;
-  transition: all 0.3 ease-in-out;
+  background-color: var(--hamburger-line);
 }
 
 .menu-links {
   position: absolute;
   top: 100%;
   right: 0;
-  background-color: rgb(255, 255, 255);
+  background-color: var(--menu-links-bg);
   width: fit-content;
   max-height: 0;
   overflow: hidden;
-  transition: all 0.3 ease-in-out;
+  border-radius: 1rem;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  border: 1px solid var(--border-color);
 }
 
 .menu-links a {
@@ -114,9 +180,8 @@ a:hover {
   padding: 10px;
   text-align: center;
   font-size: 1.5rem;
-  color: black;
+  color: var(--text-color);
   text-decoration: none;
-  transition: all 0.3 ease-in-out;
 }
 
 .menu-links li {
@@ -236,27 +301,31 @@ section {
 
 .btn-color-1,
 .btn-color-2 {
-  border: #212930 0.1rem solid;
+  border: var(--btn-color-2-border) 0.1rem solid;
+  cursor: pointer;
 }
 
-.btn-color-1,
-.btn-color-2:hover {
-  background: rgb(49, 48, 48);
-  color: rgb(255, 255, 255);
+.btn-color-1 {
+  background: var(--btn-color-1-bg);
+  color: var(--btn-color-1-text);
+  border-color: var(--btn-color-1-bg);
 }
 
 .btn-color-1:hover {
-  cursor: pointer;
-  background: rgb(0, 0, 0);
+  background: var(--btn-color-1-hover-bg);
+  border-color: var(--btn-color-1-hover-bg);
 }
 
 .btn-color-2 {
-  background: none;
+  background: transparent;
+  color: var(--text-color);
+  border-color: var(--border-color);
 }
 
 .btn-color-2:hover {
-  cursor: pointer;
-  border: rgb(255, 255, 255) 0.1rem solid;
+  background: var(--btn-color-1-bg);
+  color: var(--btn-color-1-text);
+  border-color: var(--btn-color-1-bg);
 }
 
 .btn_container {
@@ -298,10 +367,9 @@ section {
 .details-container {
   padding: 1.5rem;
   flex: 1;
-  background: white;
+  background: var(--details-bg);
   border-radius: 2rem;
-  border: grey 0.1rem solid;
-  border-color: rgb(163, 163, 163);
+  border: var(--border-color) 0.1rem solid;
   text-align: center;
 }
 
@@ -323,7 +391,7 @@ section {
 }
 
 .experience-sub-title {
-  color: rgb(85, 85, 85);
+  color: var(--text-muted);
   font-weight: 600;
   font-size: 1.75rem;
   margin-bottom: 2rem;
@@ -362,8 +430,8 @@ article .icon {
 }
 
 .color-container {
-  border-color: rgb(163, 163, 163);
-  background: rgb(250, 250, 250);
+  border-color: var(--border-color);
+  background: var(--projects-bg);
 }
 
 .project-img {
@@ -374,12 +442,18 @@ article .icon {
 
 .project-title {
   margin: 1rem;
-  color: black;
+  color: var(--text-color);
 }
 
 .project-btn {
-  color: black;
-  border-color: rgb(163, 163, 163);
+  color: var(--text-color);
+  border-color: var(--border-color);
+}
+
+.project-btn:hover {
+  background: var(--btn-color-1-bg);
+  color: var(--btn-color-1-text);
+  border-color: var(--btn-color-1-bg);
 }
 
 /* CONTACT */
@@ -396,9 +470,8 @@ article .icon {
   display: flex;
   justify-content: center;
   border-radius: 2rem;
-  border: rgb(53, 53, 53) 0.1rem solid;
-  border-color: rgb(163, 163, 163);
-  background: (250, 250, 250);
+  border: var(--border-color) 0.1rem solid;
+  background: var(--projects-bg);
   margin: 2rem auto;
   padding: 0.5rem;
 }
@@ -428,4 +501,72 @@ footer {
 
 footer p {
   text-align: center;
+}
+
+/* Theme Toggle Button & Layout Styles */
+.nav-links-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.hamburger-menu-container {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.theme-toggle-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  color: var(--toggle-icon-color);
+  background-color: transparent;
+  outline: none;
+}
+
+.theme-toggle-btn:hover {
+  background-color: var(--toggle-btn-hover-bg);
+  transform: scale(1.08);
+}
+
+.theme-toggle-btn svg {
+  width: 22px;
+  height: 22px;
+  stroke: currentColor;
+  stroke-width: 2.2;
+}
+
+/* Hide sun/moon icons based on the theme */
+html[data-theme="light"] .theme-toggle-btn .sun-icon {
+  display: none;
+}
+
+html[data-theme="light"] .theme-toggle-btn .moon-icon {
+  display: block;
+}
+
+html[data-theme="dark"] .theme-toggle-btn .sun-icon {
+  display: block;
+}
+
+html[data-theme="dark"] .theme-toggle-btn .moon-icon {
+  display: none;
+}
+
+/* Spin animation for toggle */
+.theme-toggle-btn:active svg {
+  transform: rotate(45deg);
+}
+
+/* Icon inversion in dark mode */
+html[data-theme="dark"] .icon-invert {
+  filter: invert(1) brightness(1.5);
 }
