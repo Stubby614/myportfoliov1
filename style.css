@@ -570,3 +570,8 @@ html[data-theme="dark"] .theme-toggle-btn .moon-icon {
 html[data-theme="dark"] .icon-invert {
   filter: invert(1) brightness(1.5);
 }
+
+/* Make tech icons bright white in dark mode */
+html[data-theme="dark"] .icon-tech-invert {
+  filter: brightness(0) invert(1);
+}
