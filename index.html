@@ -1,351 +1,430 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Kevin Ko</title>
-    <link rel="icon" type="image/x-con" href="./assets/favicon.ico" />
-    <link rel="stylesheet" href="style.css" />
-    <link rel="stylesheet" href="mediaqueries.css" />
-    <script>
-      (function() {
-        const theme = localStorage.getItem('theme') || 
-                      (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-        document.documentElement.setAttribute('data-theme', theme);
-      })();
-    </script>
-  </head>
 
-  <body>
-    <nav id="desktop-nav">
-      <div class="logo">Kevin Ko</div>
-      <div class="nav-links-wrapper">
-        <ul class="nav-links">
-          <li><a href="index.html">Home</a></li>
-          <li><a href="#about">About Me</a></li>
-          <li><a href="#experience">Experience</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kevin Ko</title>
+  <link rel="icon" type="image/x-con" href="./assets/favicon.ico" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="mediaqueries.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
+  <script>
+    (function () {
+      const theme = localStorage.getItem('theme') ||
+        (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+      const lang = localStorage.getItem('language') || 'en';
+      document.documentElement.setAttribute('lang', lang === 'zh' ? 'zh-TW' : 'en');
+    })();
+  </script>
+</head>
+
+<body>
+  <nav id="desktop-nav">
+    <div class="logo">Kevin Ko</div>
+    <div class="nav-links-wrapper">
+      <ul class="nav-links">
+        <li><a href="index.html" data-i18n="nav_home">Home</a></li>
+        <li><a href="#about" data-i18n="nav_about">About Me</a></li>
+        <li><a href="#experience" data-i18n="nav_experience">Experience</a></li>
+        <li><a href="#projects" data-i18n="nav_projects">Projects</a></li>
+        <li><a href="#contact" data-i18n="nav_contact">Contact</a></li>
+      </ul>
+      <div class="nav-controls">
+        <button id="lang-toggle" class="lang-toggle-btn" aria-label="Toggle Language">中文</button>
         <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle Theme">
-          <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 9H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-12.728l.707.707m12.728 12.728l.707.707M12 8a4 4 0 100 8 4 4 0 000-8z" />
+          <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+            stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M12 3v1m0 16v1m9-9h-1M4 9H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-12.728l.707.707m12.728 12.728l.707.707M12 8a4 4 0 100 8 4 4 0 000-8z" />
           </svg>
-          <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+            stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
           </svg>
         </button>
       </div>
-    </nav>
-    <nav id="hamburger-nav">
-      <div class="logo">Kevin Ko</div>
-      <div class="hamburger-menu-container">
-        <button id="theme-toggle-mobile" class="theme-toggle-btn" aria-label="Toggle Theme">
-          <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 9H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-12.728l.707.707m12.728 12.728l.707.707M12 8a4 4 0 100 8 4 4 0 000-8z" />
-          </svg>
-          <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
-          </svg>
-        </button>
-        <div class="hamburger-menu">
-          <div class="hamburger-icon" onclick="toggleMenu()">
-            <span></span>
-            <span></span>
-            <span></span>
-          </div>
-          <div class="menu-links">
-            <li><a href="index.html" onclick="toggleMenu()">Home</a></li>
-            <li><a href="#about" onclick="toggleMenu()">About Me</a></li>
-            <li><a href="#experience" onclick="toggleMenu()">Experience</a></li>
-            <li><a href="#contact" onclick="toggleMenu()">Contact</a></li>
-          </div>
+    </div>
+  </nav>
+  <nav id="hamburger-nav">
+    <div class="logo">Kevin Ko</div>
+    <div class="hamburger-menu-container">
+      <button id="lang-toggle-mobile" class="lang-toggle-btn" aria-label="Toggle Language">中文</button>
+      <button id="theme-toggle-mobile" class="theme-toggle-btn" aria-label="Toggle Theme">
+        <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M12 3v1m0 16v1m9-9h-1M4 9H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-12.728l.707.707m12.728 12.728l.707.707M12 8a4 4 0 100 8 4 4 0 000-8z" />
+        </svg>
+        <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+        </svg>
+      </button>
+      <div class="hamburger-menu">
+        <div class="hamburger-icon" onclick="toggleMenu()">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+        <div class="menu-links">
+          <li><a href="index.html" onclick="toggleMenu()" data-i18n="nav_home">Home</a></li>
+          <li><a href="#about" onclick="toggleMenu()" data-i18n="nav_about">About Me</a></li>
+          <li><a href="#experience" onclick="toggleMenu()" data-i18n="nav_experience">Experience</a></li>
+          <li><a href="#projects" onclick="toggleMenu()" data-i18n="nav_projects">Projects</a></li>
+          <li><a href="#contact" onclick="toggleMenu()" data-i18n="nav_contact">Contact</a></li>
         </div>
       </div>
-    </nav>
-    <section id="profile">
+    </div>
+  </nav>
+  <section id="profile">
+    <div class="section_pic-container">
+      <img src="./assets/profile-pic.png" alt="My Profile Picture" />
+    </div>
+    <div class="section_text">
+      <p class="section_text_p1" data-i18n="hero_hello">Hello, I'm</p>
+      <h1 class="title">Kevin Ko</h1>
+      <p class="section_text_p2" data-i18n="hero_subtitle">Software Engineer</p>
+      <div class="btn_container">
+        <button class="btn btn-color-2" id="view-resume-btn" onclick="openResumeModal()" data-i18n="btn_resume">
+          View Resume
+        </button>
+        <button class="btn btn-color-1" onclick="window.location.href='#contact'" data-i18n="btn_contact">
+          Contact Me!
+        </button>
+      </div>
+      <div id="social-containers">
+        <img src="./assets/github-square-brands.png" alt="My github Profile" class="icon icon-invert"
+          onclick="location.href='https://github.com/Stubby614'" />
+        <img src="./assets/linkedin-brands.png" alt="My linkedin Profile" class="icon icon-invert"
+          onclick="location.href='https://www.linkedin.com/in/stubby/'" />
+      </div>
+    </div>
+  </section>
+  <section id="about">
+    <p class="section_text_p1" data-i18n="about_intro">Get to know more</p>
+    <h1 class="title" data-i18n="about_title">About Me</h1>
+    <div class="section-container">
       <div class="section_pic-container">
-        <img src="./assets/profile-pic.png" alt="My Profile Picture" />
+        <img src="./assets/about-pic.png" alt="Profile Picture" class="about-pic" />
       </div>
-      <div class="section_text">
-        <p class="section_text_p1">Hello, I'm</p>
-        <h1 class="title">Kevin Ko</h1>
-        <p class="section_text_p2">A Computer Science Student</p>
-        <div class="btn_container">
-          <button
-            class="btn btn-color-2"
-            onclick="window.open('./assets/resume.pdf')"
-          >
-            View Resume
-          </button>
-          <button
-            class="btn btn-color-1"
-            onclick="window.location.href='#contact'"
-          >
-            Contact Me!
-          </button>
-        </div>
-        <div id="social-containers">
-          <img
-            src="./assets/github-square-brands.png"
-            alt="My github Profile"
-            class="icon icon-invert"
-            onclick="location.href='https://github.com/Stupid-B'"
-          />
-          <img
-            src="./assets/linkedin-brands.png"
-            alt="My linkedin Profile"
-            class="icon icon-invert"
-            onclick="location.href='https://www.linkedin.com/in/stubby/'"
-          />
-        </div>
-      </div>
-    </section>
-    <section id="about">
-      <p class="section_text_p1">Get to know more</p>
-      <h1 class="title">About Me</h1>
-      <div class="section-container">
-        <div class="section_pic-container">
-          <img
-            src="./assets/about-pic.png"
-            alt="Profile Picture"
-            class="about-pic"
-          />
-        </div>
-        <div class="about-details-container">
-          <div class="about-container">
-            <div class="details-container">
-              <img
-                src="./assets/experience.png"
-                alt="Experience icon"
-                class="icon icon-invert"
-              />
-              <h3>Experience</h3>
-              <p>
-                1.5+ years<br />
-                Programming Experience
-              </p>
-            </div>
-            <div class="details-container">
-              <img
-                src="./assets/education.png"
-                alt="Education icon"
-                class="icon icon-invert"
-              />
-              <h3>Education</h3>
-              <p>B.Sc Bachelors Degree<br />Chung Yuan Christian University</p>
-            </div>
-          </div>
-          <div class="text-container">
-            <p>
-              I am Kevin Ko, A programmer loves to learn/use new
-              technologies.Currently trying to learn frontend develope and this
-              is my first project i build.I am looking forward to build
-              applications that can fullfill people's need.
+      <div class="about-details-container">
+        <div class="about-container">
+          <div class="details-container">
+            <img src="./assets/experience.png" alt="Experience icon" class="icon icon-invert" />
+            <h3 data-i18n="about_exp_title">Experience</h3>
+            <p data-i18n="about_exp_desc">
+              1.5+ years<br />
+              Programming Experience
             </p>
           </div>
-        </div>
-        <img
-          src="./assets/arrow.png"
-          alt="Arrow icon"
-          class="icon arrow icon-invert"
-          onclick="location.href='./#experience'"
-        />
-      </div>
-    </section>
-    <section id="experience">
-      <p class="section_text_p1">Explore My</p>
-      <h1 class="title">Experience</h1>
-      <div class="experience-details-container">
-        <div class="about-container">
           <div class="details-container">
-            <h2 class="experience-sub-title">Frontend Develope</h2>
-            <div class="article-containers">
-              <article>
-                <img
-                  src="./assets/html.png"
-                  alt="Experience icon"
-                  class="icon icon-tech-invert"
-                />
-                <div>
-                  <h3>HTML</h3>
-                  <p>Beginner</p>
-                </div>
-              </article>
-              <article>
-                <img
-                  src="./assets/css.png"
-                  alt="Experience icon"
-                  class="icon icon-tech-invert"
-                />
-                <div>
-                  <h3>CSS</h3>
-                  <p>Beginner</p>
-                </div>
-              </article>
-              <article>
-                <img src="./assets/js.png" alt="Experience icon" class="icon icon-tech-invert" />
-                <div>
-                  <h3>Javascript</h3>
-                  <p>Beginner</p>
-                </div>
-              </article>
-            </div>
-          </div>
-          <div class="details-container">
-            <h2 class="experience-sub-title">Backend</h2>
-            <div class="article-containers">
-              <article>
-                <img
-                  src="./assets/c++.png"
-                  alt="Experience icon"
-                  class="icon icon-tech-invert"
-                />
-                <div>
-                  <h3>C++</h3>
-                  <p>intermediate</p>
-                </div>
-              </article>
-              <article>
-                <img
-                  src="./assets/python.png"
-                  alt="Experience icon"
-                  class="icon icon-tech-invert"
-                />
-                <div>
-                  <h3>Python</h3>
-                  <p>intermediate</p>
-                </div>
-              </article>
-              <article>
-                <img
-                  src="./assets/java.png"
-                  alt="Experience icon"
-                  class="icon icon-tech-invert"
-                />
-                <div>
-                  <h3>Java</h3>
-                  <p>intermediate</p>
-                </div>
-              </article>
-            </div>
+            <img src="./assets/education.png" alt="Education icon" class="icon icon-invert" />
+            <h3 data-i18n="about_edu_title">Education</h3>
+            <p data-i18n="about_edu_desc">B.Sc Bachelors Degree<br />Chung Yuan Christian University</p>
           </div>
         </div>
-      </div>
-      <img
-          src="./assets/arrow.png"
-          alt="Arrow icon"
-          class="icon arrow icon-invert"
-          onclick="location.href='./#projects'"
-        />
-    </section>
-    <section id="projects">
-      <p class="section_text_p1">Browse My Recent</p>
-      <h1 class="title">Projects</h1>
-
-      <div class="experience-details-container">
-        <div class="about-container">
-          <div class="details-container color-container">
-            <div class="article-containers">
-              <img
-                src="assets/project-1.png"
-                alt="Project 1"
-                class="project-img"
-              />
-            </div>
-            <h2 class="experience-sub-title project-title">Work in Progress</h2>
-            <div class="btn_container">
-              <button
-                class="btn-color-2 project-btn"
-                onclick="location.href='https://github.com'"
-              >
-                github
-              </button>
-            </div>
-          </div>
-        </div>
-        <!--
-        <div class="details-container color-container">
-          <div class="article-containers">
-            <img
-              src="assets/project-1.png"
-              alt="Project 1"
-              class="project-img"
-            />
-          </div>
-          <h2 class="experience-sub-title project-title">Project One</h2>
-          <div class="btn_container">
-            <button
-              class="btn-color-2 project-btn"
-              onclick="location.href='https://github.com'"
-            >
-              github
-            </button>
-          </div>
-        </div>
-        <div class="details-container color-container">
-          <div class="article-containers">
-            <img
-              src="assets/project-1.png"
-              alt="Project 1"
-              class="project-img"
-            />
-          </div>
-          <h2 class="experience-sub-title project-title">Project One</h2>
-          <div class="btn_container">
-            <button
-              class="btn-color-2 project-btn"
-              onclick="location.href='https://github.com'"
-            >
-              github
-            </button>
-          </div>
-        </div>
-        -->
-      </div>
-      <img
-          src="./assets/arrow.png"
-          alt="Arrow icon"
-          class="icon arrow icon-invert"
-          onclick="location.href='./#contact'"
-        />
-    </section>
-    <section id="contact">
-      <p class="section_text_p1">Get in Touch</p>
-      <h1 class="title">Contact Me</h1>
-      <div class="contact-info-upper-container">
-        <div class="contact-info-container">
-          <img
-            src="./assets/email.png"
-            alt="Email icon"
-            class="icon contact-icon icon-invert"
-          />
-          <p><a href="mailto:cs880209@gmail.com">cs880209@gmail.com</a></p>
-        </div>
-        <div class="contact-info-container">
-          <img
-            src="./assets/linkedin-brands.png"
-            alt="My linkedin Profile"
-            class="icon icon-invert"
-          />
-          <p>
-            <a href="https://www.linkedin.com/in/stubby/">LinkedIn</a>
+        <div class="text-container">
+          <p data-i18n="about_bio">
+            I am Kevin Ko, A programmer loves to learn/use new
+            technologies.Currently trying to learn frontend develope and this
+            is my first project i build.I am looking forward to build
+            applications that can fullfill people's need.
           </p>
         </div>
       </div>
-    </section>
-    <footer>
-      <nav>
-        <div class="nav-links-container">
-          <ul class="nav-links">
-            <li><a href="index.html">Home</a></li>
-            <li><a href="#about">About Me</a></li>
-            <li><a href="#experience">Experience</a></li>
-            <li><a href="#contact">Contact</a></li>
-          </ul>
+      <img src="./assets/arrow.png" alt="Arrow icon" class="icon arrow icon-invert"
+        onclick="location.href='./#experience'" />
+    </div>
+  </section>
+  <section id="experience">
+    <p class="section_text_p1" data-i18n="exp_intro">Explore My</p>
+    <h1 class="title" data-i18n="exp_title">Experience</h1>
+    <div class="experience-details-container">
+      <!-- AI & Computer Vision -->
+      <div class="details-container">
+        <h2 class="experience-sub-title" data-i18n="exp_ai_title">AI & Computer Vision</h2>
+        <div class="article-containers">
+          <article>
+            <i class="devicon-pytorch-original colored tech-icon"></i>
+            <div>
+              <h3>PyTorch</h3>
+              <p data-i18n="level_intermediate">Intermediate</p>
+            </div>
+          </article>
+          <article>
+            <i class="devicon-opencv-plain colored tech-icon"></i>
+            <div>
+              <h3>OpenCV</h3>
+              <p data-i18n="level_intermediate">Intermediate</p>
+            </div>
+          </article>
+          <article>
+            <i class="fa-solid fa-crosshairs tech-icon"></i>
+            <div>
+              <h3>YOLO</h3>
+              <p data-i18n="level_intermediate">Intermediate</p>
+            </div>
+          </article>
+          <article>
+            <i class="fa-solid fa-layer-group tech-icon"></i>
+            <div>
+              <h3>MobileSAM</h3>
+              <p data-i18n="level_intermediate">Intermediate</p>
+            </div>
+          </article>
         </div>
-      </nav>
-      <p>Copyright &#169; 2025 Kevin Ko. No Rights Reserved</p>
-    </footer>
-    <script src="script.js"></script>
-  </body>
+      </div>
+
+      <!-- Backend & Data Engineering -->
+      <div class="details-container">
+        <h2 class="experience-sub-title" data-i18n="exp_backend_title">Backend & Data</h2>
+        <div class="article-containers">
+          <article>
+            <i class="devicon-python-plain colored tech-icon"></i>
+            <div>
+              <h3>Python</h3>
+              <p data-i18n="level_intermediate">Intermediate</p>
+            </div>
+          </article>
+          <article>
+            <i class="devicon-flask-original colored tech-icon"></i>
+            <div>
+              <h3>Flask</h3>
+              <p data-i18n="level_intermediate">Intermediate</p>
+            </div>
+          </article>
+          <article>
+            <i class="devicon-cplusplus-plain colored tech-icon"></i>
+            <div>
+              <h3>C++</h3>
+              <p data-i18n="level_intermediate">Intermediate</p>
+            </div>
+          </article>
+          <article>
+            <i class="devicon-java-plain colored tech-icon"></i>
+            <div>
+              <h3>Java</h3>
+              <p data-i18n="level_intermediate">Intermediate</p>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- Databases -->
+      <div class="details-container">
+        <h2 class="experience-sub-title" data-i18n="exp_database_title">Databases</h2>
+        <div class="article-containers">
+          <article>
+            <i class="devicon-mysql-plain colored tech-icon"></i>
+            <div>
+              <h3>MySQL</h3>
+              <p data-i18n="level_intermediate">Intermediate</p>
+            </div>
+          </article>
+          <article>
+            <i class="devicon-postgresql-plain colored tech-icon"></i>
+            <div>
+              <h3>PostgreSQL</h3>
+              <p data-i18n="level_intermediate">Intermediate</p>
+            </div>
+          </article>
+          <article>
+            <i class="devicon-mongodb-plain colored tech-icon"></i>
+            <div>
+              <h3>MongoDB</h3>
+              <p data-i18n="level_intermediate">Intermediate</p>
+            </div>
+          </article>
+          <article>
+            <i class="devicon-pandas-plain colored tech-icon"></i>
+            <div>
+              <h3>Pandas</h3>
+              <p data-i18n="level_intermediate">Intermediate</p>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- Cloud & DevOps -->
+      <div class="details-container">
+        <h2 class="experience-sub-title" data-i18n="exp_cloud_title">Cloud & DevOps</h2>
+        <div class="article-containers">
+          <article>
+            <i class="devicon-googlecloud-plain colored tech-icon"></i>
+            <div>
+              <h3>GCP</h3>
+              <p data-i18n="level_intermediate">Intermediate</p>
+            </div>
+          </article>
+          <article>
+            <i class="devicon-docker-plain colored tech-icon"></i>
+            <div>
+              <h3>Docker</h3>
+              <p data-i18n="level_intermediate">Intermediate</p>
+            </div>
+          </article>
+          <article>
+            <i class="devicon-git-plain colored tech-icon"></i>
+            <div>
+              <h3>Git</h3>
+              <p data-i18n="level_intermediate">Intermediate</p>
+            </div>
+          </article>
+          <article>
+            <i class="devicon-ubuntu-plain colored tech-icon"></i>
+            <div>
+              <h3>Linux</h3>
+              <p data-i18n="level_intermediate">Intermediate</p>
+            </div>
+          </article>
+          <article>
+            <i class="devicon-postman-plain colored tech-icon"></i>
+            <div>
+              <h3>Postman</h3>
+              <p data-i18n="level_intermediate">Intermediate</p>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- Frontend & Automation -->
+      <div class="details-container">
+        <h2 class="experience-sub-title" data-i18n="exp_frontend_title">Frontend & Automation</h2>
+        <div class="article-containers">
+          <article>
+            <i class="devicon-javascript-plain colored tech-icon"></i>
+            <div>
+              <h3>JavaScript</h3>
+              <p data-i18n="level_intermediate">Intermediate</p>
+            </div>
+          </article>
+          <article>
+            <i class="devicon-html5-plain colored tech-icon"></i>
+            <div>
+              <h3>HTML5/CSS3</h3>
+              <p data-i18n="level_intermediate">Intermediate</p>
+            </div>
+          </article>
+          <article>
+            <i class="devicon-chartjs-plain colored tech-icon"></i>
+            <div>
+              <h3>Chart.js</h3>
+              <p data-i18n="level_intermediate">Intermediate</p>
+            </div>
+          </article>
+          <article>
+            <i class="devicon-selenium-original colored tech-icon"></i>
+            <div>
+              <h3>Selenium</h3>
+              <p data-i18n="level_intermediate">Intermediate</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+    <img src="./assets/arrow.png" alt="Arrow icon" class="icon arrow icon-invert"
+      onclick="location.href='./#projects'" />
+  </section>
+  <section id="projects">
+    <p class="section_text_p1" data-i18n="proj_intro">Browse My Recent</p>
+    <h1 class="title" data-i18n="proj_title">Projects</h1>
+
+    <div class="experience-details-container">
+      <div class="about-container">
+        <div class="details-container color-container">
+          <div class="article-containers">
+            <img src="./assets/SEER.png" alt="SEER - Annotation Automation" class="project-img" />
+          </div>
+          <h2 class="experience-sub-title project-title" data-i18n="proj_seer_title">SEER - Annotation Automation</h2>
+          <p class="project-desc" data-i18n="proj_seer_desc">
+            An AI-powered image annotation and active learning platform based on SAM and YOLO-World, offering dual-end
+            collaboration via Web and LINE.
+          </p>
+          <div class="btn_container">
+            <button class="btn btn-color-2 project-btn" onclick="window.open('https://seer-ai.cloud', '_blank')"
+              data-i18n="proj_btn_website">
+              Website
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <img src="./assets/arrow.png" alt="Arrow icon" class="icon arrow icon-invert"
+      onclick="location.href='./#contact'" />
+  </section>
+  <section id="contact">
+    <p class="section_text_p1" data-i18n="contact_intro">Get in Touch</p>
+    <h1 class="title" data-i18n="contact_title">Contact Me</h1>
+    <div class="contact-info-upper-container">
+      <div class="contact-info-container">
+        <img src="./assets/email.png" alt="Email icon" class="icon contact-icon icon-invert" />
+        <p><a href="mailto:cs880209@gmail.com">cs880209@gmail.com</a></p>
+      </div>
+      <div class="contact-info-container">
+        <img src="./assets/linkedin-brands.png" alt="My linkedin Profile" class="icon icon-invert" />
+        <p>
+          <a href="https://www.linkedin.com/in/stubby/">LinkedIn</a>
+        </p>
+      </div>
+    </div>
+  </section>
+  <!-- Resume Modal -->
+  <div id="resume-modal" class="modal-overlay" aria-hidden="true">
+    <div class="modal-container" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <h2 id="modal-title" data-i18n="modal_title">Resume / CV</h2>
+          <div class="lang-switch-tabs">
+            <button class="lang-tab active" data-lang="en" type="button">English</button>
+            <button class="lang-tab" data-lang="zh" type="button">中文</button>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <a id="resume-download-btn" href="./assets/MY_ENGLISH_CV-1.pdf" download="Kevin_Ko_Resume_EN.pdf"
+            class="modal-btn" title="Download PDF">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24"
+              stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+            </svg>
+            <span data-i18n="modal_download">Download</span>
+          </a>
+          <a id="resume-open-btn" href="./assets/MY_ENGLISH_CV-1.pdf" target="_blank" rel="noopener noreferrer"
+            class="modal-btn" title="Open in new tab">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24"
+              stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+            </svg>
+            <span data-i18n="modal_open">Open in Tab</span>
+          </a>
+          <button id="modal-close-btn" class="modal-close-btn" aria-label="Close Modal" type="button">&times;</button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <iframe id="resume-iframe" src="./assets/MY_ENGLISH_CV-1.pdf" title="Resume Preview"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <nav>
+      <div class="nav-links-container">
+        <ul class="nav-links">
+          <li><a href="index.html" data-i18n="nav_home">Home</a></li>
+          <li><a href="#about" data-i18n="nav_about">About Me</a></li>
+          <li><a href="#experience" data-i18n="nav_experience">Experience</a></li>
+          <li><a href="#projects" data-i18n="nav_projects">Projects</a></li>
+          <li><a href="#contact" data-i18n="nav_contact">Contact</a></li>
+        </ul>
+      </div>
+    </nav>
+    <p data-i18n="footer_copyright">Copyright &#169; 2025 Kevin Ko. No Rights Reserved</p>
+  </footer>
+  <script src="script.js"></script>
+</body>
+
 </html>
